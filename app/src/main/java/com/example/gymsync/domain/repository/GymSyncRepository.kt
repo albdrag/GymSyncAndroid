@@ -35,6 +35,8 @@ interface GymSyncRepository {
     // --- Gym Branch Operations ---
     fun getGymBranches(): List<GymBranch>
     fun getGymBranchById(id: String): GymBranch?
+    fun addGymBranch(branch: GymBranch)
+    fun deleteGymBranch(id: String)
 
     // --- User Profile Operations ---
     fun getUserProfile(): UserProfile

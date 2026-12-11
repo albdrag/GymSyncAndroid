@@ -7,6 +7,7 @@
     <string name="action_delete">Eliminar</string>
     <string name="action_edit">Editar</string>
     <string name="action_confirm">Confirmar</string>
+    <string name="action_close">Cerrar</string>
     <string name="action_add">Agregar</string>
     <string name="action_search">Buscar</string>
     <string name="action_logout">Cerrar Sesión</string>
@@ -51,6 +52,8 @@
     <string name="exercise_edit_title">Editar Ejercicio</string>
     <string name="exercise_name_label">Nombre del Ejercicio</string>
     <string name="exercise_desc_label">Descripción</string>
+    <string name="exercise_instructions_label">Cómo realizar (Instrucciones)</string>
+    <string name="exercise_tap_hint">Toca para ver guía paso a paso e instrucciones</string>
     <string name="exercise_category_label">Grupo Muscular / Categoría</string>
     <string name="exercise_sets_label">Series</string>
     <string name="exercise_reps_label">Repeticiones</string>
@@ -60,8 +63,11 @@
     <!-- Routine Module -->
     <string name="routine_list_title">Rutinas de Entrenamiento</string>
     <string name="routine_add_title">Crear Rutina</string>
+    <string name="routine_edit_title">Editar Rutina</string>
+    <string name="routine_day_label">Día / Horario (ej. Día 1 - Lunes)</string>
     <string name="routine_difficulty">Dificultad: %1$s</string>
     <string name="routine_exercise_count">%1$d ejercicios incluidos</string>
+    <string name="routine_no_exercises">Aún no hay ejercicios agregados a esta rutina.</string>
 
     <!-- Progress Gallery Module -->
     <string name="gallery_title">Galería de Progreso</string>
@@ -99,4 +105,24 @@
     <string name="dialog_message_update">¿Estás seguro de que deseas guardar los cambios en este ejercicio?</string>
     <string name="dialog_title_delete">Confirmar Eliminación</string>
     <string name="dialog_message_delete">¿Estás seguro de que deseas eliminar este ejercicio?</string>
+
+    <!-- User Profile Module -->
+    <string name="profile_title">Perfil de Usuario y Seguimiento</string>
+    <string name="profile_phone_label">Número de Teléfono</string>
+    <string name="profile_age_label">Edad (años)</string>
+    <string name="profile_weight_label">Peso (kg)</string>
+    <string name="profile_height_label">Altura (cm)</string>
+    <string name="profile_workout_status">Estado de Entrenamiento de Hoy</string>
+    <string name="profile_workout_completed">Completado</string>
+    <string name="profile_workout_pending">Pendiente</string>
+    <string name="profile_change_photo">Cambiar Foto de Perfil</string>
+    <string name="profile_saved">¡Perfil actualizado exitosamente!</string>
+    <string name="routine_select_exercises">Seleccionar Ejercicios de la Rutina</string>
+
+    <!-- Gym Branch Module -->
+    <string name="branch_add_title">Agregar Sucursal de Gimnasio</string>
+    <string name="branch_name_label">Nombre de Sucursal</string>
+    <string name="branch_address_label">Dirección</string>
+    <string name="branch_distance_label">Distancia en km</string>
+    <string name="branch_hours_label">Horario de Atención (ej. 6:00 AM - 10:00 PM)</string>
 </resources>

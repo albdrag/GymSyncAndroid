@@ -14,4 +14,12 @@ class GymMapViewModel(
     fun getBranches(): List<GymBranch> {
         return repository.getGymBranches()
     }
+
+    fun addBranch(branch: GymBranch) {
+        repository.addGymBranch(branch)
+    }
+
+    fun deleteBranch(branchId: String) {
+        repository.deleteGymBranch(branchId)
+    }
 }

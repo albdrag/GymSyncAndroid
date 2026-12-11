@@ -3,14 +3,21 @@
     "id": "u1",
     "name": "Jordan Alban Alvarez Vega",
     "email": "jordan@gymsync.com",
+    "phoneNumber": "",
+    "age": null,
+    "weightKg": null,
+    "heightCm": null,
+    "profilePhotoUri": "android.resource://com.example.gymsync/drawable/ic_launcher_background",
     "streakDays": 5,
-    "activeRoutineName": "Legs & Core"
+    "activeRoutineName": "Day 3: Legs & Core",
+    "todayWorkoutCompleted": false
   },
   "exercises": [
     {
       "id": "e1",
       "name": "Bench Press",
       "description": "Barbell chest press targeting pectoral muscles and triceps.",
+      "instructions": "1. Lie flat on bench with feet flat on the floor.\n2. Grip barbell slightly wider than shoulder width.\n3. Unrack bar and lower slowly to mid-chest level.\n4. Press bar upward explosively until arms are extended.",
       "muscleGroup": "CHEST",
       "sets": 4,
       "reps": 10,
@@ -21,6 +28,7 @@
       "id": "e2",
       "name": "Barbell Squat",
       "description": "Deep squat exercise targeting quadriceps, glutes, and core.",
+      "instructions": "1. Position barbell across upper back/traps.\n2. Stand with feet shoulder-width apart.\n3. Hinge hips back and bend knees to lower until thighs are parallel to ground.\n4. Drive through heels to return to starting position.",
       "muscleGroup": "LEGS",
       "sets": 4,
       "reps": 12,
@@ -31,6 +39,7 @@
       "id": "e3",
       "name": "Conventional Deadlift",
       "description": "Compound lift targeting posterior chain, hamstrings, and lower back.",
+      "instructions": "1. Stand with feet hip-width apart under loaded barbell.\n2. Bend at hips and knees, gripping bar with overhand grip.\n3. Keep chest up and spine neutral.\n4. Drive hips forward and lift bar upward along shins.",
       "muscleGroup": "BACK",
       "sets": 3,
       "reps": 8,
@@ -41,6 +50,7 @@
       "id": "e4",
       "name": "Pull-Ups",
       "description": "Bodyweight upper body pulling exercise targeting latissimus dorsi.",
+      "instructions": "1. Grip pull-up bar with overhand grip wider than shoulders.\n2. Hang with arms fully extended.\n3. Pull chest up toward bar by driving elbows down.\n4. Lower with control to starting position.",
       "muscleGroup": "BACK",
       "sets": 4,
       "reps": 10,
@@ -51,6 +61,7 @@
       "id": "e5",
       "name": "Barbell Bicep Curl",
       "description": "Standing bicep isolation curl with straight barbell.",
+      "instructions": "1. Stand tall holding barbell with underhand grip at shoulder width.\n2. Keep elbows tucked close to torso.\n3. Curl weight toward shoulders by contracting biceps.\n4. Squeeze at top and slowly lower back down.",
       "muscleGroup": "ARMS",
       "sets": 3,
       "reps": 12,
@@ -61,6 +72,7 @@
       "id": "e6",
       "name": "Overhead Shoulder Press",
       "description": "Standing overhead barbell press targeting anterior deltoids.",
+      "instructions": "1. Hold barbell at collarbone level with hands shoulder-width apart.\n2. Engage core and press bar straight overhead.\n3. Lock out arms overhead without arching lower back.\n4. Lower bar back to collarbone level with control.",
       "muscleGroup": "SHOULDERS",
       "sets": 4,
       "reps": 10,
@@ -71,6 +83,7 @@
       "id": "e7",
       "name": "Abdominal Plank",
       "description": "Isometric core stability exercise.",
+      "instructions": "1. Place forearms on floor with elbows directly under shoulders.\n2. Extend legs behind with toes touching floor.\n3. Keep body in straight line from head to heels.\n4. Hold position for target duration while breathing steadily.",
       "muscleGroup": "ABS",
       "sets": 3,
       "reps": 60,
@@ -81,6 +94,7 @@
       "id": "e8",
       "name": "HIIT Treadmill Sprint",
       "description": "High intensity interval running on treadmill.",
+      "instructions": "1. Warm up with 2-minute light jog.\n2. Increase speed to maximum sprint pace for 30 seconds.\n3. Lower speed to walking pace for 60 seconds recovery.\n4. Repeat high-intensity interval 5 total rounds.",
       "muscleGroup": "CARDIO",
       "sets": 5,
       "reps": 1,
@@ -91,15 +105,31 @@
   "routines": [
     {
       "id": "r1",
-      "name": "Legs & Core",
-      "description": "Lower body power and core stability workout.",
+      "dayOfWeek": "Day 1 - Monday",
+      "name": "Chest & Triceps Power",
+      "description": "Heavy pushing routine focused on pectoral development and triceps.",
       "difficultyLevel": "Intermediate"
     },
     {
       "id": "r2",
-      "name": "Upper Body Power",
-      "description": "Chest, back, and arm strength routine.",
+      "dayOfWeek": "Day 2 - Tuesday",
+      "name": "Back & Biceps Hypertrophy",
+      "description": "Upper body pulling routine for lats, upper back, and biceps strength.",
       "difficultyLevel": "Advanced"
+    },
+    {
+      "id": "r3",
+      "dayOfWeek": "Day 3 - Thursday",
+      "name": "Legs & Core Blast",
+      "description": "Lower body compound movements focusing on quad, glute, and ab strength.",
+      "difficultyLevel": "Intermediate"
+    },
+    {
+      "id": "r4",
+      "dayOfWeek": "Day 4 - Friday",
+      "name": "Shoulders & Cardio Conditioning",
+      "description": "Deltoid isolation press paired with high-intensity cardio intervals.",
+      "difficultyLevel": "Beginner"
     }
   ],
   "progressPhotos": [
