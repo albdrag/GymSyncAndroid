@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="16dp"
@@ -20,6 +21,15 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipDay"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                app:chipMinTouchTargetSize="0dp"
+                tools:text="Day 1 - Monday" />
+
             <TextView
                 android:id="@+id/tvRoutineName"
                 android:layout_width="0dp"
@@ -27,14 +37,16 @@
                 android:layout_weight="1"
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:text="Chest &amp; Triceps Power" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipDifficulty"
                 style="@style/Widget.Material3.Chip.Assist"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:chipMinTouchTargetSize="0dp" />
+                app:chipMinTouchTargetSize="0dp"
+                tools:text="Intermediate" />
         </LinearLayout>
 
         <TextView
@@ -43,7 +55,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            tools:text="Heavy pushing routine focused on chest and triceps." />
 
         <TextView
             android:id="@+id/tvExerciseCount"
@@ -52,6 +65,41 @@
             android:layout_marginTop="8dp"
             android:textColor="?attr/colorPrimary"
             android:textSize="14sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            tools:text="Suggested Exercises:" />
+
+        <!-- Container for list of exercises in this routine -->
+        <LinearLayout
+            android:id="@+id/layoutExercisesContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditRoutine"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/action_edit"
+                app:icon="@android:drawable/ic_menu_edit" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDeleteRoutine"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/action_delete"
+                android:textColor="?attr/colorError"
+                app:icon="@android:drawable/ic_menu_delete"
+                app:iconTint="?attr/colorError" />
+        </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

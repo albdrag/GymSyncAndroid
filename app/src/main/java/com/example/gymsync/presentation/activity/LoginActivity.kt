@@ -8,6 +8,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.gymsync.R
+import com.example.gymsync.data.memory.MemoryDataRepository
 import com.example.gymsync.util.ValidationUtils
 
 /**
@@ -54,10 +55,24 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
+        val repository = MemoryDataRepository.getInstance(this)
+        val currentProfile = repository.getUserProfile()
+        val updatedProfile = currentProfile.copy(
+            email = email,
+            name = if (currentProfile.name.isBlank() || currentProfile.name == "User") email.substringBefore("@").replaceFirstChar { it.uppercase() } else currentProfile.name
+        )
+        repository.updateUserProfile(updatedProfile)
+
         Toast.makeText(this, getString(R.string.toast_login_success), Toast.LENGTH_SHORT).show()
 
-        val intent = Intent(this, DashboardActivity::class.java)
+        val intent = Intent(this, DashboardActivity::class.java).apply {
+            putExtra(EXTRA_LOGGED_IN_EMAIL, email)
+        }
         startActivity(intent)
         finish()
+    }
+
+    companion object {
+        const val EXTRA_LOGGED_IN_EMAIL = "EXTRA_LOGGED_IN_EMAIL"
     }
 }

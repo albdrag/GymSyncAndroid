@@ -8,21 +8,21 @@
 
 ## Descripción del Proyecto
 
-**GymSync** es una aplicación móvil nativa en Android diseñada para usuarios de gimnasio que requieren gestionar sus ejercicios, rutinas de entrenamiento, seguimiento de progreso físico y ubicación de sucursales cercanas.
+En este proyecto he desarrollado **GymSync**, una aplicación móvil nativa en Android construida en Kotlin para la gestión personal de entrenamiento de gimnasio, seguimiento de progreso físico y consulta de sucursales cercanas.
 
-La aplicación está desarrollada en **Kotlin** aplicando buenas prácticas de desarrollo Android, el patrón de arquitectura **MVVM** (Model-View-ViewModel) y diseño de interfaz basado en **Material Design 3**.
+La aplicación sigue los principios de arquitectura limpia (Clean Architecture) con el patrón MVVM (Model-View-ViewModel), utilizando componentes de Material Design 3 y manteniendo todo el código fuente escrito en inglés.
 
 ---
 
 ## Arquitectura y Estructura del Código
 
-El proyecto sigue una organización por capas limpias (Clean Architecture):
+El proyecto está organizado en las siguientes capas:
 
 ```text
 com.example.gymsync/
 ├── data/
 │   └── memory/
-│       └── MemoryDataRepository.kt   # Carga y gestiona datos desde JSON en memoria
+│       └── MemoryDataRepository.kt   # Carga y gestiona datos desde JSON en memoria (Singleton)
 ├── domain/
 │   ├── model/                        # Modelos de datos del dominio
 │   │   ├── Exercise.kt
@@ -41,9 +41,13 @@ com.example.gymsync/
 │   │   ├── GymMapActivity.kt
 │   │   ├── LoginActivity.kt
 │   │   ├── ProgressGalleryActivity.kt
-│   │   └── RoutineListActivity.kt
+│   │   ├── RoutineListActivity.kt
+│   │   └── UserProfileActivity.kt
 │   ├── adapter/                      # Adaptadores para RecyclerViews
-│   │   └── ExerciseAdapter.kt
+│   │   ├── ExerciseAdapter.kt
+│   │   ├── GymBranchAdapter.kt
+│   │   ├── ProgressPhotoAdapter.kt
+│   │   └── RoutineAdapter.kt
 │   └── viewmodel/                    # Gestión de estado para la UI
 │       ├── DashboardViewModel.kt
 │       ├── ExerciseViewModel.kt
@@ -58,101 +62,41 @@ com.example.gymsync/
 
 ---
 
-## Funcionalidades Implementadas
+## Funcionalidades y Cambios Recientes Implementados
 
-1. **CRUD Completo de Ejercicios**:
-   - **Crear**: Agregar nuevos ejercicios definiendo nombre, descripción, grupo muscular, series, repeticiones y peso.
-   - **Leer**: Renderizado dinámico de la biblioteca de ejercicios mediante `RecyclerView` y `ExerciseAdapter`.
-   - **Actualizar**: Edición de datos precargando la información existente en el formulario.
-   - **Eliminar**: Remoción de ejercicios directamente desde el listado.
+1. **Autenticación e Integración de Correo**:
+   Implementé la pantalla de inicio de sesión (`LoginActivity`), la cual valida las credenciales del usuario y traslada automáticamente el correo ingresado hacia el perfil activo del sistema.
 
-2. **Cuadros de Diálogo de Confirmación**:
-   - Diálogos emergentes con `MaterialAlertDialogBuilder` que solicitan confirmación previa del usuario antes de actualizar o eliminar un registro.
+2. **Perfil de Usuario y Seguimiento Diario**:
+   Desarrollé la pantalla `UserProfileActivity` accesible desde el botón de avatar en el Dashboard. Muestra el correo real del inicio de sesión y permite ingresar teléfono, edad, peso en kilogramos, altura en centímetros y marcar el estado del entrenamiento del día (completado o pendiente), actualizando dinámicamente la racha de días entrenados.
 
-3. **Búsqueda y Filtrado en Tiempo Real**:
-   - Barra de búsqueda interactiva para filtrar ejercicios por nombre o descripción.
-   - Filtros horizontales por grupo muscular (Pecho, Piernas, Espalda, Abdomen, Brazos, Hombros, Cardio, Todos).
+3. **Biblioteca de Ejercicios e Instrucciones Detalladas**:
+   Implementé la consulta de ejercicios mediante un catálogo limpio. Al presionar sobre cualquier ejercicio se abre una ventana informativa con el diagrama vectorial del grupo muscular trabajado, series, repeticiones, peso y la guía explicativa paso a paso sobre cómo realizar el movimiento.
 
-4. **Gestión de Datos mediante JSON**:
-   - Los datos iniciales del proyecto no están hardcodeados en código Kotlin; se leen y procesan dinámicamente desde el archivo de assets `app/src/main/assets/gymsync_data.json` utilizando la librería nativa `org.json`.
+4. **Búsqueda y Filtros en Tiempo Real**:
+   Incorporé una barra de búsqueda dinámica que filtra ejercicios por nombre o descripción a medida que el usuario escribe, junto con etiquetas horizontales (Chips) para filtrar por grupo muscular (Pecho, Piernas, Espalda, Abdomen, Brazos, Hombros, Cardio, Todos).
 
-5. **Soporte Multi-Idioma (Internacionalización)**:
-   - Todo el código fuente está escrito en **Inglés**.
-   - Soporte para dos idiomas en recursos de interfaz:
-     - **Inglés (Predeterminado)**: `app/src/main/res/values/strings.xml`
-     - **Español**: `app/src/main/res/values-es/strings.xml`
+5. **Rutinas Personalizadas Organizadas por Día**:
+   Diseñé el módulo de rutinas clasificadas por días de la semana (Día 1 - Lunes, Día 2 - Martes, etc.). Al crear o editar una rutina se dispone de un menú desplegable (Spinner) para seleccionar el día y un selector múltiple con casillas de verificación (Checkboxes) para vincular los ejercicios deseados de la biblioteca. Además, al tocar cualquier ejercicio dentro de una rutina se despliega su guía técnica completa.
+
+6. **Cuadros de Diálogo de Confirmación**:
+   Apliqué cuadros de diálogo emergentes mediante `MaterialAlertDialogBuilder` para solicitar confirmación previa del usuario antes de guardar o eliminar cualquier registro en la aplicación (ejercicios, rutinas, fotos de progreso o sucursales).
+
+7. **Galería de Progreso y Sucursales de Gimnasios**:
+   Incluí el registro de fotos de progreso físico con fecha, peso e impresiones, así como la consulta de sucursales del gimnasio con su estado de apertura, horario, dirección y distancia, permitiendo además agregar nuevas sucursales mediante un formulario interactivo.
+
+8. **Persistencia mediante JSON y Patrón Singleton**:
+   Los datos del sistema se inicializan a partir del archivo `app/src/main/assets/gymsync_data.json` y son gestionados en memoria mediante `MemoryDataRepository` implementado como Singleton, garantizando consistencia de datos entre todas las actividades.
+
+9. **Soporte Multi-Idioma**:
+   Todo el código fuente está escrito en inglés y los recursos de texto cuentan con traducción completa entre inglés (`strings.xml`) y español (`values-es/strings.xml`).
 
 ---
 
-## Mockups de Pantallas y Diseño UX/UI
+## Video de Demostración
 
-### 1. Pantalla de Autenticación (Login / Registro)
-![Mockup Login](./img/Login.png)
-
-```
-+-----------------------------------+
-|          [ Logo GymSync ]         |
-|         Tu Compañero Fitness      |
-|                                   |
-|  [ Correo electrónico           ] |
-|  [ Contraseña                   ] |
-|                                   |
-|        [ INICIAR SESIÓN ]         |
-|                                   |
-|        ¿No tienes cuenta?         |
-|             REGISTRATE            |
-+-----------------------------------+
-```
-
-### 2. Dashboard Principal
-![Mockup Inicio](./img/Inicio.png)
-
-```
-+-----------------------------------+
-| Hola, Usuario!                    |
-| Racha actual: 5 días              |
-+-----------------------------------+
-| Rutina de Hoy: Pierna & Core      |
-| [ Ejercicio 1: Sentadillas      ] |
-| [ Ejercicio 2: Peso Muerto      ] |
-+-----------------------------------+
-| [ Rutinas ] [ Ejercicios ] [ Mapa ] |
-+-----------------------------------+
-```
-
-### 3. CRUD de Ejercicios & Lista con Filtros
-![Mockup Ejercicios](./img/Ejercicios.png)
-
-```
-+-----------------------------------+
-| Buscar ejercicio...       [ 🔍 ]  |
-| [Todos] [Pecho] [Piernas] [Espalda]|
-+-----------------------------------+
-| Press de Banca                    |
-| Grupo: Pecho | 4 series x 10 rep  |
-| [ Editar ]             [ Borrar ] |
-+-----------------------------------+
-| Sentadilla Libre                  |
-| Grupo: Piernas | 4 series x 12 rep|
-| [ Editar ]             [ Borrar ] |
-+-----------------------------------+
-|                                 + |
-+-----------------------------------+
-```
-
-### 4. Galería de Progreso
-![Mockup Galería de Progreso](./img/Galeria_Progreso.png)
-
-```
-+-----------------------------------+
-| Galería de Progreso      [ + Foto ]|
-+-----------------------------------+
-| +-------+   +-------+   +-------+ |
-| | Foto1 |   | Foto2 |   | Foto3 | |
-| | 75 kg |   | 74 kg |   | 73 kg | |
-| +-------+   +-------+   +-------+ |
-+-----------------------------------+
-```
+Enlace a la demostración en video del funcionamiento de la aplicación:
+https://www.youtube.com/watch?v=4sS3u-oV_aQ
 
 ---
 
@@ -162,7 +106,7 @@ com.example.gymsync/
    ```bash
    git clone https://github.com/albdrag/GymSyncAndroid.git
    ```
-2. Abrir el proyecto en **Android Studio**.
+2. Abrir el proyecto en Android Studio.
 3. Sincronizar el proyecto con Gradle (`Sync Project with Gradle Files`).
 4. Seleccionar un emulador o dispositivo Android conectado.
 5. Hacer clic en **Run** (`Shift + F10`) para iniciar la aplicación.

@@ -25,6 +25,7 @@ class AddEditExerciseActivity : AppCompatActivity() {
     private lateinit var tvFormTitle: TextView
     private lateinit var etName: EditText
     private lateinit var etDescription: EditText
+    private lateinit var etInstructions: EditText
     private lateinit var spinnerMuscleGroup: Spinner
     private lateinit var etSets: EditText
     private lateinit var etReps: EditText
@@ -39,11 +40,12 @@ class AddEditExerciseActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_edit_exercise)
 
-        viewModel = ExerciseViewModel(MemoryDataRepository(this))
+        viewModel = ExerciseViewModel(MemoryDataRepository.getInstance(this))
 
         tvFormTitle = findViewById(R.id.tvFormTitle)
         etName = findViewById(R.id.etName)
         etDescription = findViewById(R.id.etDescription)
+        etInstructions = findViewById(R.id.etInstructions)
         spinnerMuscleGroup = findViewById(R.id.spinnerMuscleGroup)
         etSets = findViewById(R.id.etSets)
         etReps = findViewById(R.id.etReps)
@@ -76,6 +78,7 @@ class AddEditExerciseActivity : AppCompatActivity() {
 
             etName.setText(intent.getStringExtra(ExerciseListActivity.EXTRA_EXERCISE_NAME) ?: "")
             etDescription.setText(intent.getStringExtra(ExerciseListActivity.EXTRA_EXERCISE_DESC) ?: "")
+            etInstructions.setText(intent.getStringExtra(ExerciseListActivity.EXTRA_EXERCISE_INSTRUCTIONS) ?: "")
             etSets.setText(intent.getIntExtra(ExerciseListActivity.EXTRA_EXERCISE_SETS, 3).toString())
             etReps.setText(intent.getIntExtra(ExerciseListActivity.EXTRA_EXERCISE_REPS, 10).toString())
             etWeight.setText(intent.getDoubleExtra(ExerciseListActivity.EXTRA_EXERCISE_WEIGHT, 0.0).toString())
@@ -91,6 +94,7 @@ class AddEditExerciseActivity : AppCompatActivity() {
     private fun validateAndSave() {
         val name = etName.text.toString().trim()
         val desc = etDescription.text.toString().trim()
+        val instructions = etInstructions.text.toString().trim()
         val setsStr = etSets.text.toString().trim()
         val repsStr = etReps.text.toString().trim()
         val weightStr = etWeight.text.toString().trim()
@@ -118,11 +122,11 @@ class AddEditExerciseActivity : AppCompatActivity() {
                 .setMessage(getString(R.string.dialog_message_update))
                 .setNegativeButton(getString(R.string.action_cancel), null)
                 .setPositiveButton(getString(R.string.action_save)) { _, _ ->
-                    performSave(currentExerciseId ?: "", name, desc, category, sets, reps, weight)
+                    performSave(currentExerciseId ?: "", name, desc, instructions, category, sets, reps, weight)
                 }
                 .show()
         } else {
-            performSave("", name, desc, category, sets, reps, weight)
+            performSave("", name, desc, instructions, category, sets, reps, weight)
         }
     }
 
@@ -130,6 +134,7 @@ class AddEditExerciseActivity : AppCompatActivity() {
         id: String,
         name: String,
         desc: String,
+        instructions: String,
         category: MuscleGroup,
         sets: Int,
         reps: Int,
@@ -139,6 +144,7 @@ class AddEditExerciseActivity : AppCompatActivity() {
             id = id,
             name = name,
             description = desc,
+            instructions = instructions,
             muscleGroup = category,
             sets = sets,
             reps = reps,

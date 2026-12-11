@@ -15,16 +15,42 @@ import java.util.UUID
  * In-memory implementation of [GymSyncRepository].
  * Loads initial data from a JSON file in assets to avoid hardcoded data.
  */
-class MemoryDataRepository(context: Context? = null) : GymSyncRepository {
+class MemoryDataRepository private constructor(context: Context) : GymSyncRepository {
+
+    companion object {
+        @Volatile
+        private var INSTANCE: MemoryDataRepository? = null
+
+        /**
+         * Returns the singleton instance of [MemoryDataRepository].
+         */
+        fun getInstance(context: Context): MemoryDataRepository {
+            return INSTANCE ?: synchronized(this) {
+                INSTANCE ?: MemoryDataRepository(context.applicationContext).also { INSTANCE = it }
+            }
+        }
+    }
 
     private val exercisesList = mutableListOf<Exercise>()
     private val routinesList = mutableListOf<Routine>()
     private val progressPhotosList = mutableListOf<ProgressPhoto>()
     private val gymBranchesList = mutableListOf<GymBranch>()
-    private var userProfile = UserProfile("u1", "Jordan Alban Alvarez Vega", "jordan@gymsync.com", 5, "Legs & Core")
+    private var userProfile = UserProfile(
+        id = "u1",
+        name = "Jordan Alban Alvarez Vega",
+        email = "jordan@gymsync.com",
+        phoneNumber = "",
+        age = null,
+        weightKg = null,
+        heightCm = null,
+        profilePhotoUri = "",
+        streakDays = 5,
+        activeRoutineName = "Day 3: Legs & Core",
+        todayWorkoutCompleted = false
+    )
 
     init {
-        context?.let { loadDataFromJson(it) }
+        loadDataFromJson(context)
     }
 
     private fun loadDataFromJson(context: Context) {
@@ -34,12 +60,22 @@ class MemoryDataRepository(context: Context? = null) : GymSyncRepository {
 
             if (jsonObject.has("userProfile")) {
                 val userObj = jsonObject.getJSONObject("userProfile")
+                val loadedAge = if (userObj.has("age") && !userObj.isNull("age")) userObj.getInt("age") else null
+                val loadedWeight = if (userObj.has("weightKg") && !userObj.isNull("weightKg")) userObj.getDouble("weightKg") else null
+                val loadedHeight = if (userObj.has("heightCm") && !userObj.isNull("heightCm")) userObj.getDouble("heightCm") else null
+
                 userProfile = UserProfile(
                     id = userObj.optString("id", "u1"),
-                    name = userObj.optString("name", "User"),
-                    email = userObj.optString("email", ""),
-                    streakDays = userObj.optInt("streakDays", 0),
-                    activeRoutineName = userObj.optString("activeRoutineName", "Legs & Core")
+                    name = userObj.optString("name", "Jordan Alban Alvarez Vega"),
+                    email = userObj.optString("email", "jordan@gymsync.com"),
+                    phoneNumber = userObj.optString("phoneNumber", ""),
+                    age = loadedAge,
+                    weightKg = loadedWeight,
+                    heightCm = loadedHeight,
+                    profilePhotoUri = userObj.optString("profilePhotoUri", ""),
+                    streakDays = userObj.optInt("streakDays", 5),
+                    activeRoutineName = userObj.optString("activeRoutineName", "Day 3: Legs & Core"),
+                    todayWorkoutCompleted = userObj.optBoolean("todayWorkoutCompleted", false)
                 )
             }
 
@@ -55,6 +91,7 @@ class MemoryDataRepository(context: Context? = null) : GymSyncRepository {
                             id = exObj.optString("id", UUID.randomUUID().toString()),
                             name = exObj.optString("name", ""),
                             description = exObj.optString("description", ""),
+                            instructions = exObj.optString("instructions", ""),
                             muscleGroup = muscleGroup,
                             sets = exObj.optInt("sets", 3),
                             reps = exObj.optInt("reps", 10),
@@ -69,12 +106,22 @@ class MemoryDataRepository(context: Context? = null) : GymSyncRepository {
                 val routinesArray = jsonObject.getJSONArray("routines")
                 for (i in 0 until routinesArray.length()) {
                     val rObj = routinesArray.getJSONObject(i)
+                    val routineName = rObj.optString("name", "")
+                    val matchingExercises = when {
+                        routineName.contains("Chest", ignoreCase = true) -> exercisesList.filter { it.muscleGroup == MuscleGroup.CHEST || it.muscleGroup == MuscleGroup.ARMS }
+                        routineName.contains("Back", ignoreCase = true) -> exercisesList.filter { it.muscleGroup == MuscleGroup.BACK || it.muscleGroup == MuscleGroup.ARMS }
+                        routineName.contains("Legs", ignoreCase = true) -> exercisesList.filter { it.muscleGroup == MuscleGroup.LEGS || it.muscleGroup == MuscleGroup.ABS }
+                        routineName.contains("Shoulders", ignoreCase = true) -> exercisesList.filter { it.muscleGroup == MuscleGroup.SHOULDERS || it.muscleGroup == MuscleGroup.CARDIO }
+                        else -> exercisesList.take(3)
+                    }
+
                     routinesList.add(
                         Routine(
                             id = rObj.optString("id", UUID.randomUUID().toString()),
-                            name = rObj.optString("name", ""),
+                            dayOfWeek = rObj.optString("dayOfWeek", "Day ${i + 1}"),
+                            name = routineName,
                             description = rObj.optString("description", ""),
-                            exercises = exercisesList.take(2),
+                            exercises = matchingExercises,
                             difficultyLevel = rObj.optString("difficultyLevel", "Intermediate")
                         )
                     )
@@ -192,6 +239,15 @@ class MemoryDataRepository(context: Context? = null) : GymSyncRepository {
 
     override fun getGymBranchById(id: String): GymBranch? {
         return gymBranchesList.find { it.id == id }
+    }
+
+    override fun addGymBranch(branch: GymBranch) {
+        val newBranch = if (branch.id.isBlank()) branch.copy(id = UUID.randomUUID().toString()) else branch
+        gymBranchesList.add(newBranch)
+    }
+
+    override fun deleteGymBranch(id: String) {
+        gymBranchesList.removeAll { it.id == id }
     }
 
     // --- User Profile ---
